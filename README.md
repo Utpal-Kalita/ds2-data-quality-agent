@@ -5,7 +5,7 @@ Offline: python3 dq_agent.py sample_faulty.json --html
 Checks: missing values, duplicate rows, out-of-range and sentinel values, extreme outliers, stuck sensors, time gaps, bad timestamps, cross-field logic (PM2.5 > PM10).
 No API key needed. Pure Python standard library.
 
-## Result on real DS2 data
-Run on the first 20,000 rows of "Greek Air Quality Data V2" (agronit.gr, via the DS2 connector): score 43/100. Found -9999 placeholder values (pm10 2036, pm25 2056, no2 564, o3 31), no2 and o3 mostly missing, extreme outliers, and 183 rows where PM2.5 > PM10. See report_real.html / report_real.png.
-Set DS2_MAX_PAGES to limit how many pages are fetched (the server returns 1000 rows per page).
-`sample_faulty.json` is synthetic data with injected faults, for an offline demo.
+## Result on real DS2 data (full run)
+Dataset: "Greek Air Quality Data V2" (agronit.gr), fetched through the DS2 connector: 280,560 rows, 10 stations, 2021-01-01 to 2025-12-31 (281 pages of 1000 rows; a short page marks the end). Quality score: 30/100.
+Main findings: -9999 placeholder readings (pm10 31,858, pm25 32,000, o3 35,314, no2 9,977), o3 31% and no2 28% missing, 3,356 rows where PM2.5 is clearly higher than PM10, and 2 PM2.5 readings above 500. Each finding shows affected % and example rows. Score = 100 minus a weight per finding scaled by the share of values affected.
+See report_real.html / report_real.png. Set DS2_MAX_PAGES to limit pages. `sample_faulty.json` is synthetic data with injected faults for an offline demo (report_sample.html / .png).
